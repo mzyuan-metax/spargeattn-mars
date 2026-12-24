@@ -1,0 +1,83 @@
+{
+  "meta": {
+    "device": "Mars GPU",
+    "torch": "2.13.1+torch2.13.1-hpcc3.10.2.6",
+    "hcflash": true,
+    "timing": "cuda events, median of 20 after 3 warmup",
+    "timestamp": "2026-12-24T23:07:17+0000"
+  },
+  "records": [
+    {
+      "seqlen": 512,
+      "batch": 1,
+      "heads": 8,
+      "head_dim": 128,
+      "dtype": "float16",
+      "causal": false,
+      "dense_eager_ms": 0.07654400169849396,
+      "hcflash_ms": 0.04249599948525429,
+      "sparge_topk0.8_ms": 0.492031991481781,
+      "sparge_topk1.0_ms": 0.5611519813537598
+    },
+    {
+      "seqlen": 512,
+      "batch": 1,
+      "heads": 8,
+      "head_dim": 128,
+      "dtype": "float16",
+      "causal": true,
+      "dense_eager_ms": 0.12748800218105316,
+      "hcflash_ms": 0.0435199998319149,
+      "sparge_topk0.8_ms": 0.4927999973297119,
+      "sparge_topk1.0_ms": 0.5642240047454834
+    },
+    {
+      "seqlen": 1024,
+      "batch": 1,
+      "heads": 8,
+      "head_dim": 128,
+      "dtype": "float16",
+      "causal": false,
+      "dense_eager_ms": 0.12415999919176102,
+      "hcflash_ms": 0.07295999675989151,
+      "sparge_topk0.8_ms": 1.0647039413452148,
+      "sparge_topk1.0_ms": 1.4760960340499878
+    },
+    {
+      "seqlen": 1024,
+      "batch": 1,
+      "heads": 8,
+      "head_dim": 128,
+      "dtype": "float16",
+      "causal": true,
+      "dense_eager_ms": 0.24473600089550018,
+      "hcflash_ms": 0.07347200065851212,
+      "sparge_topk0.8_ms": 0.8583679795265198,
+      "sparge_topk1.0_ms": 1.0654720067977905
+    },
+    {
+      "seqlen": 2048,
+      "batch": 1,
+      "heads": 8,
+      "head_dim": 128,
+      "dtype": "float16",
+      "causal": false,
+      "dense_eager_ms": 0.3891200125217438,
+      "hcflash_ms": 0.22144000232219696,
+      "sparge_topk0.8_ms": 2.510591983795166,
+      "sparge_topk1.0_ms": 3.5496959686279297
+    },
+    {
+      "seqlen": 2048,
+      "batch": 1,
+      "heads": 8,
+      "head_dim": 128,
+      "dtype": "float16",
+      "causal": true,
+      "dense_eager_ms": 0.7280640006065369,
+      "hcflash_ms": 0.14207999408245087,
+      "sparge_topk0.8_ms": 1.8874880075454712,
+      "sparge_topk1.0_ms": 2.4056320190429688
+    }
+  ]
+}

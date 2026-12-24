@@ -1,0 +1,26 @@
+{
+  "device": "Mars GPU",
+  "inputs": {
+    "batch": 1,
+    "seqlen": 512,
+    "heads": 8,
+    "head_dim": 128,
+    "dtype": "float16"
+  },
+  "params": {
+    "topk": 0.8,
+    "is_causal": false
+  },
+  "output": {
+    "shape": [
+      1,
+      512,
+      8,
+      128
+    ],
+    "dtype": "float16",
+    "finite": true
+  },
+  "max_abs_err_vs_dense_fp32": 0.5052512884140015,
+  "torch": "2.13.1+torch2.13.1-hpcc3.10.2.6"
+}

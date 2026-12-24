@@ -1,0 +1,12 @@
+# spargeattention-mars 运行依赖（单一事实源；精确版本）
+# 上游已有依赖清单（setup.py install_requires）保留原位，本文件为 mars/ 口径。
+#
+# 运行时栈（真机预装，经 PYTHONPATH / venv 提供）：
+#   torch==2.13.1+torch2.13.1-hpcc3.10.2.6   # Mars 版 torch（hcPyTorch）
+#   triton==3.6.0+mars3.10.2.6               # hcTriton（融合量化器）
+#
+# 本包 wheel 安装依赖（setup.py install_requires 同口径）：
+torch
+einops
+packaging
+ninja
