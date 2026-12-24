@@ -4,7 +4,7 @@
  *
  * SpargeAttention-Mars kernel traits: 64-lane-warp tiled MMA over the SDK
  * hctlass 16x16x16 atoms, plain row-major smem tiles (correctness-first; the
- * X201 allows 64KB smem per block and the tiles here fit with margin).
+ * Mars GPU allows 64KB smem per block and the tiles here fit with margin).
  ******************************************************************************/
 
 #pragma once
