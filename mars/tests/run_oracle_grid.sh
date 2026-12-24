@@ -49,7 +49,7 @@ CONFIGS=(
   "37 1 8 4 1024 1024 fp16 1 0.8"
 )
 
-PASS=0; FAIL=0; VFAIL=0
+PASS=0; FAIL=0; VFAIL=0; MINEFAIL=0
 for cfg in "${CONFIGS[@]}"; do
   read -r seed b hq hkv sq sk dtype causal topk <<< "$cfg"
   tag="s${seed}_b${b}_hq${hq}_hkv${hkv}_sq${sq}_sk${sk}_${dtype}_c${causal}_tk${topk}"
@@ -65,7 +65,7 @@ for cfg in "${CONFIGS[@]}"; do
   fi
   if [ $mrc -ne 0 ]; then
     echo "[MINE-FAIL] $tag (mine rc=$mrc — see $WD/mine_$tag.log)"
-    FAIL=$((FAIL+1))
+    MINEFAIL=$((MINEFAIL+1))
     continue
   fi
   res=$("$MINE_PY" "$CMP" "$WD/vendor_$tag.pt" "$WD/mine_$tag.pt" --gate 5e-3 2>&1 | tail -1)
@@ -79,9 +79,12 @@ for cfg in "${CONFIGS[@]}"; do
     if echo "$att" | grep -q "ATTRIB: PASS"; then
       FAIL=$((FAIL+1))   # deviation recorded (expected: reference defect)
     else
-      FAIL=$((FAIL+1))
+      MINEFAIL=$((MINEFAIL+1))
       echo "        !! ATTRIBUTION FAILED — investigate"
     fi
   fi
 done
-echo "ORACLE_GRID: PASS=$PASS DEV(expected)=$FAIL VENDOR-FAIL=$VFAIL"
+echo "ORACLE_GRID: PASS=$PASS DEV(expected)=$FAIL VENDOR-FAIL=$VFAIL MINE-FAIL=$MINEFAIL"
+# Exit non-zero only on port-side failures (DEV/VENDOR-FAIL are expected:
+# documented reference defects; see AGENTS.md §5/§6).
+[ $MINEFAIL -eq 0 ]

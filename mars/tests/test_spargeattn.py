@@ -17,7 +17,7 @@ sm_scale baked into Q by the quantizer; smooth_k subtracts the K mean before
 quantization; LSE = natural-log LSE of the smoothed kept logits; rows without
 any valid column report O=0 and LSE=+inf.
 
-Run (Mars X201, hpcc torch venv):
+Run (Mars GPU, hpcc torch venv):
     CUDA_VISIBLE_DEVICES=0 HPCC_PATH=/opt/hpcc python tests/test_spargeattn.py
 """
 import sys
@@ -28,7 +28,7 @@ torch.backends.cuda.matmul.allow_tf32 = False
 
 DEV = "cuda:0"
 
-# tolerance gates (measured noise levels on X201 + margin)
+# tolerance gates (measured noise levels on Mars GPU + margin)
 GATE_DEQUANT_OUT = 5e-3    # fp16 PV compute noise vs dequantized-exact reference
 GATE_DEQUANT_LSE = 2e-3    # LSE is fp32-accumulated
 GATE_EXACT_INFO = 2.0      # informational only: intrinsic sparsity+quant error
