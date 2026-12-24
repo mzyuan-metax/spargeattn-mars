@@ -1,7 +1,5 @@
 # spargeattention-mars
 
-[中文版](README_CN.md)
-
 ## 1. Overview
 
 SpargeAttention is a general-purpose, training-free sparse attention acceleration
@@ -20,8 +18,7 @@ accumulation, block-sparse skipping).
 
 | Upstream version | Branch | Status | Highlights |
 |---|---|---|---|
-| 2.0.1 | `main` (default) | verified | Block-sparse quantized attention forward; fused hcTriton quantizer (vendor code kept line-for-line) + natively rewritten htcore kernel |
-| 2.0.1 | `2.0.1` | verified | Version-line branch, tree-identical to `main` (same SHA) |
+| 2.0.1 | `2.0.1` (this branch) | verified | Block-sparse quantized attention forward; fused hcTriton quantizer (vendor code kept line-for-line) + natively rewritten htcore kernel |
 
 ## 2. Features
 
